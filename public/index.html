@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Portal - Consulta de Impostos</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-wrapper">
+                <img src="assets/express-logo.png" alt="Express Logo" id="express-logo" class="logo-img">
+                <span class="portal-badge" id="lbl-portal-badge">Portal Fiscal</span>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <button class="lang-btn active" id="btn-pt" onclick="setLanguage('pt')">PT</button>
+                    <span class="lang-divider">|</span>
+                    <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-text-content">
+                    <div class="congrats-badge animate-fade-in">
+                        <svg class="badge-icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        <span id="txt-congrats-badge">Reembolso Identificado</span>
+                    </div>
+                    
+                    <h1 class="hero-title" id="txt-hero-title">Parabéns! O seu reembolso de imposto está pronto.</h1>
+                    <p class="hero-subtitle" id="txt-hero-subtitle">O sistema integrado de fiscalização e o Express processaram a sua declaração. O seu saldo fiscal está pendente para liberação imediata.</p>
+                    
+                    <!-- Tax Info Card -->
+                    <div class="tax-card animate-slide-up">
+                        <div class="tax-card-header">
+                            <span class="card-status" id="txt-card-status">Aguardando Liberação</span>
+                        </div>
+                        <div class="tax-card-body">
+                            <div class="info-row">
+                                <span class="info-label" id="lbl-beneficiary">Beneficiário</span>
+                                <span class="info-value text-glow">Contribuinte Individual</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label" id="lbl-tax-year">Ano Fiscal</span>
+                                <span class="info-value">2025 / 2026</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label" id="lbl-refund-amount">Valor Calculado</span>
+                                <span class="info-value amount-text">134.700 + 8.700 Kz = 143.400,00 Kz</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary ripple" id="btn-start-process" onclick="startLoadingProcess()">
+                        <span id="txt-btn-start">Liberar Reembolso</span>
+                        <svg class="btn-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+                
+                <!-- Hero Visual (Phone Mockup) -->
+                <div class="hero-visual">
+                    <div class="image-frame animate-float">
+                        <img src="assets/express-phone-mockup.png" alt="Express App Mockup" class="mockup-img">
+                        <div class="floating-badge badge-top-right">
+                            <span class="pulse-dot"></span>
+                            <span id="txt-float-1">Multicaixa Conectado</span>
+                        </div>
+                        <div class="floating-badge badge-bottom-left">
+                            <span id="txt-float-2">Segurança Garantida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading and Error Overlay Modal -->
+    <div id="process-modal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <!-- Close Button (Only visible during error or payment states) -->
+            <button id="modal-close" class="modal-close-btn" onclick="closeModal()" style="display: none;">&times;</button>
+            
+            <!-- Loading Screen Content -->
+            <div id="modal-loading-state" class="modal-state-content">
+                <div class="spinner-container">
+                    <div class="outer-ring"></div>
+                    <div class="inner-ring"></div>
+                    <div class="center-dot"></div>
+                </div>
+                <h3 class="modal-title" id="txt-loading-title">A processar transação...</h3>
+                <div class="loading-steps-container">
+                    <div class="step-item active" id="step-1">
+                        <span class="step-bullet">1</span>
+                        <span class="step-text" id="txt-step-1">Aprovando sua taxa de imposto...</span>
+                    </div>
+                    <div class="step-item" id="step-2">
+                        <span class="step-bullet">2</span>
+                        <span class="step-text" id="txt-step-2">Verificando com a entidade competente...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Screen Content -->
+            <div id="modal-error-state" class="modal-state-content" style="display: none;">
+                <div class="error-icon-container">
+                    <div class="error-pulse-ring"></div>
+                    <svg class="error-icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 class="modal-title text-error" id="txt-error-title">Transação Retida</h3>
+                <div class="error-details-box">
+                    <p class="error-message" id="txt-error-desc">
+                        Por favor, efetue a operação novamente. O seu valor foi temporariamente retido pelo Express, mas será devolvido em breve à sua conta de origem.
+                    </p>
+                    <div class="error-separator"></div>
+                    <p class="error-solution" id="txt-error-solution">
+                        Caso queira acelerar o processo, poderá fazê-lo pagando uma taxa de <strong>3.000 Kwanzas</strong> para entrar em contacto directo com um agente do Express. Visto que os agentes encontram-se no estrangeiro e atendem apenas empresas, esta taxa é necessária para habilitar o canal de atendimento direto.
+                    </p>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="btn-retry" onclick="redirectToRetry()">
+                        <span id="txt-btn-retry">Tentar Novamente</span>
+                    </button>
+                    <button class="btn-primary btn-orange animate-pulse" id="btn-accelerate" onclick="redirectToAccelerate()">
+                        <span id="txt-btn-accelerate">Acelerar Processo (3.000 Kz)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment/Acceleration Screen Content -->
+            <div id="modal-payment-state" class="modal-state-content" style="display: none;">
+                <div class="payment-icon-container">
+                    <svg class="payment-icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="modal-title" id="txt-payment-title">Canal Exclusivo de Atendimento Express</h3>
+                
+                <div class="payment-details-card">
+                    <div class="payment-amount-row">
+                        <span id="lbl-fee">Taxa de Aceleração</span>
+                        <span class="fee-amount">3.000,00 AOA</span>
+                    </div>
+                    <div class="iban-box">
+                        <span class="iban-label" id="lbl-payment-method">IBAN para Transferência (Multicaixa):</span>
+                        <div class="iban-value-container">
+                            <code id="iban-code">AO06.0006.0000.9876.5432.1018.9</code>
+                            <button class="btn-copy" onclick="copyIban()" id="btn-copy-iban">Copiar</button>
+                        </div>
+                    </div>
+                    <p class="payment-instruction" id="txt-payment-instruction">
+                        Efetue a transferência ou pagamento de serviços no valor acima e insira os dados abaixo para desbloquear o seu chat direto com o agente estrangeiro do Express.
+                    </p>
+                </div>
+
+                <!-- Simulating payment proof form -->
+                <form id="payment-form" onsubmit="handlePaymentSubmit(event)">
+                    <div class="form-group">
+                        <label for="payer-name" id="lbl-payer-name">Nome do Ordenante / Telemóvel associado</label>
+                        <input type="text" id="payer-name" required placeholder="Ex: João Silva ou 9XXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="proof-file" id="lbl-proof-file">Comprovativo de Transferência</label>
+                        <div class="file-dropzone" onclick="document.getElementById('proof-file').click()">
+                            <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                            </svg>
+                            <span id="txt-file-upload">Clique para anexar o comprovativo</span>
+                            <input type="file" id="proof-file" accept="image/*,.pdf" style="display: none;" onchange="handleFileChange(event)">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary btn-orange w-100" id="btn-submit-payment">
+                        <span id="txt-btn-submit-pay">Confirmar e Abrir Chat</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success/Chat Screen Content -->
+            <div id="modal-success-state" class="modal-state-content" style="display: none;">
+                <div class="success-icon-container">
+                    <div class="success-pulse-ring"></div>
+                    <svg class="success-icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="modal-title text-success" id="txt-success-title">Comprovativo Enviado!</h3>
+                <p class="success-desc" id="txt-success-desc">
+                    O seu comprovativo está a ser validado pelo sistema. A sua sessão de chat com o agente estrangeiro do Express iniciará em instantes.
+                </p>
+                <div class="agent-connecting-box">
+                    <div class="agent-avatar">EX</div>
+                    <div class="agent-info">
+                        <span class="agent-name" id="txt-agent-name">Agente Express (Internacional)</span>
+                        <span class="agent-status" id="txt-agent-status">A ligar...</span>
+                    </div>
+                    <div class="chat-loader">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p id="txt-footer-text">&copy; 2026 Ministério das Finanças / Multicaixa Express. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
