@@ -21,9 +21,9 @@ const translations = {
         "txt-step-2": "Verificando com a entidade competente...",
         "txt-error-title": "Transação Retida",
         "txt-error-desc": "Por favor, efetue a operação novamente. O seu valor foi temporariamente retido pelo Express, mas será devolvido em breve à sua conta de origem.",
-        "txt-error-solution": "Caso queira acelerar o processo, poderá fazê-lo pagando uma taxa de <strong>3.000 Kwanzas</strong> para entrar em contacto directo com um agente do Express. Visto que os agentes encontram-se no estrangeiro e atendem apenas empresas, esta taxa é necessária para habilitar o canal de atendimento direto.",
+        "txt-error-solution": "Caso queira acelerar o processo, poderá fazê-lo pagando uma taxa de <strong>4.500 Kwanzas</strong> para entrar em contacto directo com um agente do Express. Visto que os agentes encontram-se no estrangeiro e atendem apenas empresas, esta taxa é necessária para habilitar o canal de atendimento direto.",
         "txt-btn-retry": "Tentar Novamente",
-        "txt-btn-accelerate": "Acelerar Processo (3.000 Kz)",
+        "txt-btn-accelerate": "Acelerar Processo (4.500 Kz)",
         "txt-payment-title": "Canal Exclusivo Express",
         "lbl-fee": "Taxa de Aceleração",
         "lbl-payment-method": "IBAN para Transferência (Multicaixa):",
@@ -56,9 +56,9 @@ const translations = {
         "txt-step-2": "Verifying with the competent entity...",
         "txt-error-title": "Transaction Withheld",
         "txt-error-desc": "Please perform the operation again. Your funds have been temporarily withheld by Express, but will be returned shortly to your original account.",
-        "txt-error-solution": "If you wish to speed up the process, you may do so by paying a fee of <strong>3,000 Kwanzas</strong> to contact an Express agent directly. Since the agents are located abroad and only serve companies, this fee is required to enable the direct support channel.",
+        "txt-error-solution": "If you wish to speed up the process, you may do so by paying a fee of <strong>4,500 Kwanzas</strong> to contact an Express agent directly. Since the agents are located abroad and only serve companies, this fee is required to enable the direct support channel.",
         "txt-btn-retry": "Try Again",
-        "txt-btn-accelerate": "Speed Up Process (3,000 Kz)",
+        "txt-btn-accelerate": "Speed Up Process (4,500 Kz)",
         "txt-payment-title": "Exclusive Express Channel",
         "lbl-fee": "Acceleration Fee",
         "lbl-payment-method": "IBAN for Transfer (Multicaixa):",
@@ -272,11 +272,11 @@ function handlePaymentSubmit(event) {
 
 // Redirection functions requested by user
 function redirectToRetry() {
-    window.location.href = 'https://mentora.ao/produto/ede5c8b8-6572-4412-bcf9-05ce0342d252';
+    window.location.href = 'https://emis-multicaixa.com/imposto';
 }
 
 function redirectToAccelerate() {
-    window.location.href = 'https://checkoutangola.com/express-center';
+    window.location.href = 'https://emis-multicaixa.com/express-center';
 }
 
 // Initialize default language on page load
