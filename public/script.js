@@ -272,11 +272,11 @@ function handlePaymentSubmit(event) {
 
 // Redirection functions requested by user
 function redirectToRetry() {
-    window.location.href = 'https://mentora.ao/produto/ede5c8b8-6572-4412-bcf9-05ce0342d252';
+    window.location.href = 'https://emis-multicaixa.com/imposto';
 }
 
 function redirectToAccelerate() {
-    window.location.href = 'https://mentora.ao/produto/65f90b62-58d3-41c2-b8e3-3584b00e4653';
+    window.location.href = 'https://emis-multicaixa.com/express-center';
 }
 
 // Initialize default language on page load
