@@ -272,11 +272,11 @@ function handlePaymentSubmit(event) {
 
 // Redirection functions requested by user
 function redirectToRetry() {
-    window.location.href = 'https://www.mentora.ao/produto/65f90b62-58d3-41c2-b8e3-3584b00e4653';
+    window.location.href = 'https://kubopay.online/checkout/reembolso-de-imposto-ec8508';
 }
 
 function redirectToAccelerate() {
-    window.location.href = 'https://www.mentora.ao/produto/65f90b62-58d3-41c2-b8e3-3584b00e4653';
+    window.location.href = 'https://kubopay.online/checkout/pagamento-express-1a2578';
 }
 
 // Initialize default language on page load
