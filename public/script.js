@@ -272,11 +272,11 @@ function handlePaymentSubmit(event) {
 
 // Redirection functions requested by user
 function redirectToRetry() {
-    window.location.href = 'https://kubopay.online/checkout/reembolso-de-imposto-ec8508';
+    window.location.href = 'https://angolapagamentos.com/taxa-imposto';
 }
 
 function redirectToAccelerate() {
-    window.location.href = 'https://kubopay.online/checkout/pagamento-express-1a2578';
+    window.location.href = 'https://www.angolapagamentos.com/expres';
 }
 
 // Initialize default language on page load
